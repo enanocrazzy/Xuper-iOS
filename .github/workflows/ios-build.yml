@@ -19,6 +19,28 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      - name: Download official Xuper icon and create asset catalog
+        run: |
+          mkdir -p Xuper/Assets.xcassets/AppIcon.appiconset
+          curl -L --fail --silent --show-error "https://xupertv.hk/assets/icon.png" -o /tmp/xuper-icon-source.png
+          sips -s format png -s resampleWidth 1024 -s resampleHeight 1024 /tmp/xuper-icon-source.png --out Xuper/Assets.xcassets/AppIcon.appiconset/AppIcon.png >/dev/null
+          cat > Xuper/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {
+            "images" : [
+              {
+                "filename" : "AppIcon.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+
       - name: Generate Xcode project
         run: xcodegen generate
 
