@@ -1,0 +1,24 @@
+name: Xuper
+options:
+  bundleIdPrefix: com.enanocrazzy
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    PRODUCT_BUNDLE_IDENTIFIER: com.enanocrazzy.xuperios
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Xuper:
+    type: application
+    platform: iOS
+    sources:
+      - path: Xuper
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: Xuper
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
+        CODE_SIGNING_ALLOWED: NO
